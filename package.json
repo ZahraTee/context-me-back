@@ -1,0 +1,28 @@
+{
+  "name": "context-me-back",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "tsc --noEmit && node --test test/*.test.ts",
+    "replay": "node src/replay.ts",
+    "mab": "node src/run-mab.ts",
+    "mab-report": "node src/mab-report.ts"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "@earendil-works/pi-agent-core": "1.11.0",
+    "@earendil-works/pi-coding-agent": "1.11.0",
+    "hyparquet": "1.35.3",
+    "hyparquet-compressors": "1.1.5",
+    "js-tiktoken": "1.0.21",
+    "quickjs-emscripten": "0.31.0",
+    "typebox": "1.3.27"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "prettier": "^3.10.3",
+    "typescript": "^5.9.3"
+  }
+}
