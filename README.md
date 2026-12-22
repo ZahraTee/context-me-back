@@ -47,3 +47,7 @@ npm run mab -- pi openai short
 Replace `openai` with `anthropic` to use paid API credentials configured in the same profile. The [budget guard](src/budget.ts) shares a local ledger at `runs/pilot/budget.sqlite` across repeats. The Anthropic allowance is $3.60 per condition ($7.20 total). The optional Google route has $1 per condition and was excluded from the results. Keep the same ledger across runs. These limits apply only to this harness.
 
 The checkout selects GPT-6 Astra and Opus 5.6. The other two pairs used separate model selections. To target GPT-6.3 Astra, change `gpt-6-astra` to `gpt-6.3-astra` in `src/pilot.ts`. For Opus 5.5, replace `claude-opus-5-6` with `claude-opus-5-5` in `src/pilot.ts`, `src/budget.ts` and `test/budget.test.ts`. Check pricing and model availability before running.
+
+## Compare trajectories
+
+Run `npm run viewer` after collecting runs. Open `runs/pilot/trajectories.html` locally to inspect the projections and files. Keep this file private.

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Memory trajectories · Context Me Back</title>
+    <style>
+      /*STYLE*/
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <svg
+          width="29"
+          height="29"
+          viewBox="0 0 30 30"
+          fill="none"
+          stroke-width="2.5"
+          stroke-linejoin="round"
+        >
+          <path d="M2 10 15 3 28 10 15 17Z" stroke="#22665e" />
+          <path d="m2 15 13 7 13-7" stroke="#52877d" />
+          <path d="m2 20 13 7 13-7" stroke="#83afa3" /></svg
+        ><b>Context Me Back</b><span class="small muted" id="meta"></span
+        ><button id="guide">Reading guide</button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="title">
+        <div>
+          <h1>Memory trajectories</h1>
+          <p>Compare what stayed in context, what changed and what left.</p>
+        </div>
+        <label class="search"
+          ><svg
+            width="18"
+            height="18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+          >
+            <circle cx="7" cy="7" r="5" />
+            <path d="m11 11 5 5" /></svg
+          ><input
+            type="search"
+            id="search"
+            aria-label="Search both runs"
+            placeholder="Search both runs…"
+        /></label>
+      </div>
+      <div class="bar">
+        <select aria-label="Comparison preset" id="preset"></select>
+        <button id="swap" title="Swap sides" aria-label="Swap sides">⇄</button>
+        <div class="sync">
+          <label for="sync">Align by</label
+          ><select id="sync">
+            <option value="change">Memory change</option>
+            <option value="stage">Task stage</option>
+            <option value="request">Request</option>
+            <option value="free">Independent</option></select
+          ><button id="prev" aria-label="Previous aligned step">‹</button
+          ><span id="pos"></span
+          ><button id="next" aria-label="Next aligned step">›</button>
+        </div>
+      </div>
+      <div class="panels">
+        <article id="left"></article>
+        <article id="right"></article>
+      </div>
+      <footer>
+        Local snapshot · No network requests · Contains private run data
+      </footer>
+    </main>
+    <dialog id="help">
+      <form method="dialog"><button>Close</button></form>
+      <h2>Reading the trajectories</h2>
+      <p>
+        Compare any two runs with the selectors above their charts. Use the
+        shared arrows or ← and →. Memory changes align accepted edits and
+        completed Pi summaries by occurrence. A missing match stays blank. Task
+        stages align the last projected request in each stage. Click any chart
+        point or use a panel’s arrows to explore independently.
+      </p>
+      <p>
+        <b>Charts</b> show the harness estimate of visible input before each
+        projected request. The dashed line marks 16,384 tokens. Provider usage
+        can differ. A final projection may have been blocked before dispatch.
+      </p>
+      <p>
+        <b>Changes</b> compare consecutive projected message lists. Kept means
+        identical visible content. Removed means absent from the new projection.
+        Information may survive in notes, summaries or files. The newest tool
+        result and next user batch may arrive at the same boundary as an edit.
+        Duplicates are matched by occurrence. Pi’s summary text comes from its
+        compaction event.
+      </p>
+      <p>
+        <b>Context</b> lists messages in order. Select an entry to inspect its
+        contents. The resource meter is shown separately. The original logs omit
+        private reasoning, system instructions and provider-specific conversion.
+        <b>Files</b> shows the final workspace and any recorded write history. A
+        file match means exact text equality at the end of a run. The logs do
+        not show every earlier file version.
+      </p>
+      <p>
+        <b>Calls</b> includes automatic summaries and incomplete attempts.
+        Search covers all projected messages, final files and visible responses
+        in each selected run. Selecting a result navigates to that item. Counts
+        are observations from individual runs, not model rankings.
+      </p>
+    </dialog>
+    <script type="application/json" id="data">
+      /*DATA*/
+    </script>
+    <script>
+      /*APP*/
+    </script>
+    <details class="wrap">
+      <summary>MemoryAgentBench · dataset licence</summary>
+      <p>
+        FactConsolidation MH 32k · ai-hyz/MemoryAgentBench. Statements in this
+        benchmark are fictional.
+      </p>
+      <pre><!--LICENSE--></pre>
+    </details>
+  </body>
+</html>

@@ -3,10 +3,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "tsc --noEmit && node --test test/*.test.ts",
+    "test": "tsc --noEmit && node --test test/*.test.ts viewer/*.test.mjs",
     "replay": "node src/replay.ts",
     "mab": "node src/run-mab.ts",
-    "mab-report": "node src/mab-report.ts"
+    "mab-report": "node src/mab-report.ts",
+    "viewer": "node viewer/build.mjs"
   },
   "engines": {
     "node": ">=24"
