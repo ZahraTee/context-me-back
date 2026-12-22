@@ -1,5 +1,7 @@
 # Context Me Back
 
+Read the blog post [**(Con)text Me Back**](https://zahra.dev/blog/context-me-back).
+
 What does an agent keep when it can edit its own conversation? I gave four models the same eight batches of facts, a workspace and a context window too small to hold the whole task. Each model ran once with Pi’s automatic compaction and once with control over its own transcript.
 
 **[Download the offline viewer](results/trajectories.html)** · [Read the models’ notes, code and summaries](results/README.md) · [Download the eight runs as CSV](results/runs.csv) · [Run a pair](#run-a-pair)
