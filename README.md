@@ -1,6 +1,27 @@
 # Context Me Back
 
-Compare editable context with Pi compaction on the multi-hop FactConsolidation task from MemoryAgentBench.
+What does an agent keep when it can edit its own conversation? I gave four models the same eight batches of facts, a workspace and a context window too small to hold the whole task. Each model ran once with Pi’s automatic compaction and once with control over its own transcript.
+
+**[Download the offline viewer](results/trajectories.html)** · [Read the models’ notes, code and summaries](results/README.md) · [Download the eight runs as CSV](results/runs.csv) · [Run a pair](#run-a-pair)
+
+Both setups saved facts to disk. The difference was what came back into context. GPT-6.3 Astra wrote a helper called `save.mjs` to file each batch and trim the conversation in one call. Under automatic compaction, Opus 5.5 built tables of conflicting facts in its summaries, even though it could search the original files later.
+
+Open the HTML file in a browser after downloading it from GitHub. It contains all eight trajectories and needs no installation, credentials or network access. Choose a model to compare the two conditions, then try searching for `save.mjs` in the GPT-6.3 pair.
+
+## Results
+
+| Model | Model-managed score | Pi score | Model-managed output tokens | Pi output tokens |
+| --- | ---: | ---: | ---: | ---: |
+| GPT-6 Astra | 9/10 | 9/10 | 1,910 | 5,825 |
+| GPT-6.3 Astra | 9/10 | 9/10 | 1,443 | 5,180 |
+| Claude Opus 5.5 | 9/10 | No submission | 7,633 | 38,722 |
+| Claude Opus 5.6 | 9/10 | No submission | 5,405 | 42,506 |
+
+All six completed runs missed question 10. Each answered Beaumont where the benchmark expected Berlin. The scores use normalised substring matching. Exact matches ranged from eight to nine. The CSV includes provider-reported output across all calls, including summary attempts. Costs are estimates in USD, with API-equivalent prices for subscription runs.
+
+Both Claude runs with Pi compaction hit the output ceiling on three consecutive summary attempts. The next projected request exceeded the input budget before the questions arrived. In the CSV, completed stages include the initial brief, so six completed stages means five batches saved. Empty score fields indicate no submission.
+
+This is one pair per model on one task, selected after calibration. The task rewards saving everything and searching later. The runs show how the agents used that option under these limits. They tell us little about tasks where the agent has to decide what can safely be forgotten.
 
 ## How the experiment works
 
@@ -10,6 +31,12 @@ Compare editable context with Pi compaction on the multi-hop FactConsolidation t
 - **Limits.** The 25 calls include summaries. The dispatch check estimates visible input with `o200k_base` plus 800 tokens for framing, capped at 16,384. Provider token counts can differ. OpenAI output is capped at 4,096 tokens per call and Anthropic at 8,192. Compare the two conditions within each model first.
 
 See the [Pi integration](src/pilot.ts), [workspace](src/workspace.ts), [task adapter](src/mab.ts) and [runner](src/run-mab.ts).
+
+The archived runs used the following example in the workspace description, even though no such module was supplied.
+
+> Import local modules e.g. import {simulate} from './simulator.mjs'.
+
+The current prompt says “Import local modules by relative path.” The old workspace also reserved that example filename. This difference matters for anyone attempting an exact replication.
 
 ## Run a pair
 
@@ -46,8 +73,16 @@ npm run mab -- pi openai short
 
 Replace `openai` with `anthropic` to use paid API credentials configured in the same profile. The [budget guard](src/budget.ts) shares a local ledger at `runs/pilot/budget.sqlite` across repeats. The Anthropic allowance is $3.60 per condition ($7.20 total). The optional Google route has $1 per condition and was excluded from the results. Keep the same ledger across runs. These limits apply only to this harness.
 
-The checkout selects GPT-6 Astra and Opus 5.6. The other two pairs used separate model selections. To target GPT-6.3 Astra, change `gpt-6-astra` to `gpt-6.3-astra` in `src/pilot.ts`. For Opus 5.5, replace `claude-opus-5-6` with `claude-opus-5-5` in `src/pilot.ts`, `src/budget.ts` and `test/budget.test.ts`. Check pricing and model availability before running.
+The checkout selects GPT-6 Astra and Opus 5.6. The other two pairs used separate model selections. To target GPT-6.3 Astra, change `gpt-6-astra` to `gpt-6.3-astra` in `src/pilot.ts`. For Opus 5.5, replace `claude-opus-5-6` with `claude-opus-5-5` in `src/pilot.ts`, `src/budget.ts` and `test/budget.test.ts`. Check pricing and model availability before running. The harness evolved during the pilot, so a fresh run may differ from the archived examples.
 
-## Compare trajectories
+### Inspect a run
 
-Run `npm run viewer` after collecting runs. Open `runs/pilot/trajectories.html` locally to inspect the projections and files. Keep this file private.
+Pass the directory printed by the runner to `npm run mab-report -- runs/pilot/RUN_DIRECTORY`.
+
+## Compare two trajectories
+
+Run `npm run viewer` to build `runs/pilot/trajectories.html` from the local run directories. Open it in a browser. Rebuild after collecting more runs. The self-contained file embeds task content, agent messages, tool outputs and workspace files, so keep it private. The [bundled viewer](results/trajectories.html) contains only the eight reviewed traces. Local builds include other benchmark runs and never overwrite that file.
+
+Choose a preset or use the model name in either column to pick any saved run. Use the shared arrows to step through accepted edits and completed summaries, align by stage or request, or select either chart to move independently. Search a fact, event ID or filename to locate its occurrences across both traces.
+
+Changes compares consecutive visible projections. Open the message groups for the original text, or inspect the preceding action and accepted JSON. Context lists visible messages in order. Files identifies exact text matches in the final archive. New runs also record guest file writes in logs/files.jsonl. Calls lists model responses and summary attempts separately. A projected request can be blocked before dispatch. A removed message can survive as a note, in a summary or on disk. Earlier calibration runs used different question counts and stop conditions.

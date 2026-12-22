@@ -1,0 +1,9 @@
+run,model,arm,stop,completed_stages,answered,matches,exact,calls,output_tokens,total_tokens,estimated_usd,rejected_edits,summary_chars
+mab-openai-agent-1797900147917,gpt-6-astra,agent,finished,10,10,9,8,21,1910,234165,0.964226,2,
+mab-openai-pi-1797875620681,gpt-6-astra,pi,finished,10,10,9,8,20,5825,185150,1.362196,0,2751 3867 5407 6846
+mab-openai-agent-1797948780396,gpt-6.3-astra,agent,finished,10,10,9,9,24,1443,175423,0.836696,0,
+mab-openai-pi-1797948876880,gpt-6.3-astra,pi,finished,10,10,9,9,21,5180,199537,1.139464,0,2798 3652 4714 5338
+mab-anthropic-agent-1797957685889,claude-opus-5-5,agent,finished,10,10,9,9,22,7633,264725,1.181028,2,
+mab-anthropic-pi-1797957705796,claude-opus-5-5,pi,window,6,0,,,13,38722,191251,1.384556,0,3286 6283 11220
+mab-anthropic-agent-1797949126192,claude-opus-5-6,agent,finished,10,10,9,8,16,5405,200879,0.889996,1,
+mab-anthropic-pi-1797949145353,claude-opus-5-6,pi,window,7,0,,,14,42506,224430,1.577816,0,2892 5321 8695 12789
